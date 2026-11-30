@@ -14,7 +14,7 @@ import { organizer } from "./routes/organizer.js";
 import { admin } from "./routes/admin.js";
 import { tournaments } from "./routes/tournaments.js";
 import { economy, economyAdmin, gatewayCallbacks } from "./routes/economy.js";
-export function createApp() {
+export function createApp(options: { apiRequestLimit?: number } = {}) {
   const app = express();
   app.disable("x-powered-by");
   if (config.production) app.set("trust proxy", 1);
@@ -40,7 +40,7 @@ export function createApp() {
     "/api",
     rateLimit({
       windowMs: 60000,
-      limit: 300,
+      limit: config.production ? 300 : (options.apiRequestLimit ?? 300),
       message: {
         message: "Too many requests. Please wait a moment and retry.",
       },

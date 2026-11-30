@@ -20,7 +20,9 @@ services:
       - key: DATABASE_NAME
         value: quizora
       - key: APP_ORIGIN
-        sync: false
+        value: https://quizzoora.com
+      - key: SUPPORT_EMAIL
+        value: supprt@quizzoora.com
       - key: COOKIE_SAME_SITE
         value: none
       - key: BILLING_ENABLED

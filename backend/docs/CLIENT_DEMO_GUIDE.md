@@ -1,10 +1,10 @@
-# Quizora client walkthrough
+# Quizzoora client walkthrough
 
-Updated 23 November 2026. This filename follows the requested handoff package. The application has no customer-facing demo payment mode, demo labels or simulated purchases.
+Updated 30 November 2026. This filename follows the requested handoff package. The application has no customer-facing demo payment mode, demo labels or simulated purchases.
 
 ## What the product does
 
-Quizora is a quiz platform for adults 18+. Players explore subjects, play solo, challenge friends, join hosted competitions, review answer explanations and track progress. Organizers create quizzes and host rooms. Super administrators manage users, content, pricing, wallets, payment configuration and reports. The player workspace uses midnight navigation, light paper surfaces, blue actions and category-specific icon artwork. Dashboard combines real progress, discovery, resumable rounds, recent results and wallet activity. The store retains its budget/currency control and purchase receipt.
+Quizzoora is a quiz platform for adults 18+. Players explore subjects, play solo, challenge friends, join hosted competitions, review answer explanations and track progress. Organizers create quizzes and host rooms. Super administrators manage users, content, pricing, wallets, payment configuration and reports. The player workspace uses midnight navigation, light paper surfaces, blue actions and category-specific icon artwork. Dashboard combines real progress, discovery, resumable rounds, recent results and wallet activity. The store retains its budget/currency control and purchase receipt.
 
 The library includes the original eight quizzes plus 30 additional quizzes: 120 new questions across ten categories, each with Easy, Medium and Hard rounds. Each added round has four questions. These additions are free by default and do not overwrite existing content.
 
@@ -72,10 +72,14 @@ To use this database without interrupting the normal API, keep the same database
 
 Live checkout is currently unavailable. Merchant member ID and secure key exist on the local backend; merchant API login and Partner ID or an API token are absent, and no verified merchant identity has been saved. No real charge or settlement has been executed. A connection check alone does not establish settlement capability.
 
-In Admin → Payments → Connect merchant, enter the actual TransactWorld merchant login and assigned Partner ID. These are not Quizora credentials, and Partner ID is not Member ID. If unavailable, request them from the merchant account manager together with AuthToken and transaction Inquiry access. The backend verifies before saving. Secrets stay in backend environment configuration.
+In Admin → Payments → Connect merchant, enter the actual TransactWorld merchant login and assigned Partner ID. These are not Quizzoora credentials, and Partner ID is not Member ID. If unavailable, request them from the merchant account manager together with AuthToken and transaction Inquiry access. The backend verifies before saving. Secrets stay in backend environment configuration.
 
 ## Review artifacts
 
 Final dashboard and admin screenshots: `dashboard-final-desktop.png`, `dashboard-final-mobile.png`, `admin-quiz-management.png`. Screenshots are under `frontend/artifacts/review/`: `discover-1440.png`, `discover-390.png`, `store-1440.png`, `store-390.png`, `how-it-works-1440.png`, `how-it-works-390.png`, `signup-tour-mobile.png`, `player-overview-desktop.png`, `quiz-result-desktop.png`, `admin-analytics-desktop.png`, and `admin-payments-desktop.png` where captured by the route sweep. Screenshots with test accounts come from isolated automated journeys; they are not production activity or revenue.
 
 Use [QA_REPORT.md](QA_REPORT.md), [CLIENT_APPROVAL_CHECKLIST.md](CLIENT_APPROVAL_CHECKLIST.md) and [DEPLOYMENT_READINESS.md](DEPLOYMENT_READINESS.md) to separate design acceptance, functional acceptance and production approval.
+
+## Custom domain and merchant notices
+
+The site name is Quizzoora at https://quizzoora.com. Farnexio OÜ is displayed with the owner-supplied Tallinn address and supprt@quizzoora.com. Footer links open five completed policy pages. New purchase review includes seller details and an unchecked Terms/refund/delivery acceptance box; the order snapshots the accepted version. Purchase status offers Save order confirmation. These controls do not waive statutory withdrawal rights or claim card-network certification. See [domain setup and final acceptance gates](QUIZZOORA_DOMAIN_AND_POLICIES.md).

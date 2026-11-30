@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Icon } from "../lib";
+import { business } from "../business";
 
 const groups = [
   {
@@ -36,29 +37,26 @@ const groups = [
       ["Privacy policy", "/legal/privacy"],
       ["Refund policy", "/legal/refunds"],
       ["Cookies & storage", "/legal/cookies"],
+      ["Payments & delivery", "/legal/payments"],
     ],
   },
 ];
 
 export default function AppFooter() {
   return (
-    <footer className="app-footer product-footer" aria-label="Quizora footer">
+    <footer className="app-footer product-footer" aria-label="Quizzoora footer">
       <div className="product-footer-main">
         <div className="product-footer-brand">
-          <Link to="/" className="footer-logo" aria-label="Quizora home">
-            quizora<span>✦</span>
+          <Link to="/" className="footer-logo" aria-label="Quizzoora home">
+            quizzoora.com
           </Link>
           <p>
-            A little knowledge.
-            <br />A lot to discover.
+            Buy coins for paid quiz entries. Entry prices are shown before you
+            start.
           </p>
-          <span>
-            Good questions. Real progress.
-            <br />A little more you, every round.
-          </span>
-          <Link className="footer-guide-link" to="/how-it-works">
-            Get to know Quizora
-            <Icon name="ArrowUpRight" size={15} />
+          <Link className="footer-guide-link" to="/store">
+            Buy coins
+            <Icon name="ArrowRight" size={17} />
           </Link>
         </div>
         {groups.map((group) => (
@@ -78,18 +76,38 @@ export default function AppFooter() {
           </nav>
         ))}
       </div>
+      <div className="product-footer-company">
+        <div>
+          <span>Website operator</span>
+          <strong>{business.company}</strong>
+          <a href={business.website}>{business.domain}</a>
+        </div>
+        <address>
+          <span>Company address</span>
+          {business.address}, {business.country}
+        </address>
+        <div>
+          <span>Support & payment enquiries</span>
+          <a href={`mailto:${business.supportEmail}`}>
+            {business.supportEmail}
+          </a>
+          <Link to="/help">
+            Contact our team
+            <Icon name="ArrowUpRight" size={13} />
+          </Link>
+        </div>
+      </div>
       <div className="product-footer-payments">
-        <div className="footer-coin-note">
-          <span>
-            <Icon name="Coins" size={19} />
-          </span>
+        <div className="footer-payment-information">
+          <h2>Payment information</h2>
           <p>
-            <strong>Knowledge earns the score. Coins unlock access.</strong>
-            <span>
-              No subscription needed to play. Free quizzes are always a good
-              place to start.
-            </span>
+            Review your coin quantity, payment amount and currency before you
+            confirm a purchase.
           </p>
+          <Link to="/legal/payments">
+            Payments & digital delivery
+            <Icon name="ArrowUpRight" size={15} />
+          </Link>
         </div>
         <div className="footer-card-networks">
           <div
@@ -118,13 +136,17 @@ export default function AppFooter() {
             See checkout availability
             <Icon name="ArrowUpRight" size={13} />
           </Link>
+          <small>Available methods are confirmed at checkout.</small>
         </div>
       </div>
       <div className="product-footer-bottom">
-        <p>© {new Date().getFullYear()} Quizora. All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} {business.company}. Quizzoora ·{" "}
+          {business.domain}
+        </p>
         <div>
           <span className="age-badge">18+</span>
-          <span>Made for curious minds.</span>
+          <span>For adults aged 18 and over.</span>
         </div>
       </div>
     </footer>

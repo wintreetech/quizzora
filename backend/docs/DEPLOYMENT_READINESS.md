@@ -1,6 +1,6 @@
 # Deployment readiness
 
-Updated 23 November 2026. The local product is suitable for client UX review and functional acceptance testing. It is **not approved for production purchases**. Customer-facing payment simulations have been removed per the owner's latest instruction.
+Updated 30 November 2026. The local product is suitable for client UX review and functional acceptance testing. It is **not approved for production purchases**. Customer-facing payment simulations have been removed per the owner's latest instruction.
 
 The chosen hosting target is **Render for both services, with Atlas**. Use [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md) for exact settings. The two-service Blueprint is `backend/render.yaml`; Render's `RENDER_EXTERNAL_URL` supplies the callback-origin fallback and an explicit `API_PUBLIC_URL` overrides it. No Render deployment or actual Atlas connection has been executed here.
 
@@ -79,3 +79,7 @@ Existing [deployment reference](DEPLOYMENT.md), Netlify configuration, Render co
 - Review privacy/terms and commercial pricing with the owner. Do not claim legal or payment-provider approval from engineering tests.
 - Perform physical-device/Safari/Firefox acceptance and a full accessibility review before public launch.
 - Obtain the client's separate design, functional and production sign-offs.
+
+## Quizzoora identity and policies
+
+The published seller/contact policy pages have been implemented for Farnexio OÜ and quizzoora.com. Merchant/provider/legal operational approval remains necessary. Follow [QUIZZOORA_DOMAIN_AND_POLICIES.md](QUIZZOORA_DOMAIN_AND_POLICIES.md) for custom domains, existing-service environment changes, email DNS preservation, policy-consent records and remaining registration/tax/provider checks. The normal backend database remains `quizora`; branding is not a database rename.

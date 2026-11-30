@@ -1,20 +1,28 @@
-# Quizora QA report
+# Quizzoora QA report
 
-Executed 23 November 2026 on the existing Windows workspace. All implementation changes are inside `frontend/` or `backend/`. No existing client users, results, wallet entries or payments were deleted. No production deployment, Atlas login or real card charge was performed.
+Original audit executed 23 November 2026; domain/policy update executed 30 November 2026 on the existing Windows workspace. All implementation changes are inside `frontend/` or `backend/`. No existing client users, results, wallet entries or payments were deleted. No production deployment, Atlas login or real card charge was performed.
+
+## Domain and policy release - 30 November 2026
+
+Implemented Quizzoora branding and quizzoora.com metadata/canonical links; Farnexio OÜ company/address details; supprt@quizzoora.com footer/Help/store contact; five policy pages; linked signup notices; checked purchase acceptance; backend merchant/policy snapshots; and downloadable order confirmation. The request header, database, cookie and storage identities remain compatible with existing users. Source branding replacement initially changed the X-Quizora request header and caused origin-check failures in a browser run; restoring the original protocol header corrected that regression. The final results below supersede the failed intermediate run. The expanded browser sweep also reached the shared-loopback API rate limit; its isolated fixture now supplies a larger test allowance while normal traffic stays at 300 requests/minute and production cannot override it.
+
+The provided support mailbox was confirmed by the owner, not by sending mail. No live merchant authentication, actual card charge/refund, Atlas/DNS/Render change or operational legal certification was performed. See [QUIZZOORA_DOMAIN_AND_POLICIES.md](QUIZZOORA_DOMAIN_AND_POLICIES.md) for verified source references and remaining approval gates.
+
+Current normal-server verification on 30 November: `/api/health` returned healthy; public configuration returned Farnexio OÜ, supprt@quizzoora.com and https://quizzoora.com; catalogue count remained 38. A EUR 25 quote returned 547 coins using the dated 27 November 2026 reference. This supersedes the older 20 November reference example retained in the original audit below. Screenshots: `quizzoora-footer-1440.png`, `quizzoora-footer-390.png`, and `quizzoora-terms-desktop.png`.
 
 ## Final automated evidence
 
 | Command | Directory | Result |
 | --- | --- | --- |
-| `npm.cmd test` | backend | **95 passed**, six test files |
-| `npm.cmd run test:e2e` | frontend | **14 passed**, Chromium browser journeys |
+| `npm.cmd test` | backend | **96 passed**, six test files |
+| `npm.cmd run test:e2e` | frontend | **15 passed**, Chromium browser journeys |
 | `npm.cmd run test:e2e -- --grep "Admin creates\|adult registration"` | frontend | Two targeted journeys passed after correcting an exact-label browser selector and refreshing dashboard screenshots |
 | `npm.cmd run build` | backend | Passed, TypeScript compilation |
 | `npm.cmd run build` | frontend | Passed, TypeScript check and Vite production bundle |
 | `npm.cmd run lint` | frontend | Passed with the repository's configured JavaScript lint rules; TypeScript is checked by both builds |
-| `npm.cmd audit --omit=dev --json` | backend | Zero reported production vulnerabilities |
-| `npm.cmd audit --omit=dev --json` | frontend | Zero reported production vulnerabilities |
-| `npm.cmd run check:client` | backend | Passed; 38 frontend source/build text artifacts checked for configured backend credential values and removed payment-simulation labels |
+| `npm.cmd audit --omit=dev --json` | backend | Zero reported production vulnerabilities in the 23 November audit; dependencies unchanged |
+| `npm.cmd audit --omit=dev --json` | frontend | Zero reported production vulnerabilities in the 23 November audit; dependencies unchanged |
+| `npm.cmd run check:client` | backend | Passed; 43 frontend source/build text artifacts checked for configured backend credential values and removed payment-simulation labels |
 | `node scripts/review.mjs` | frontend | 35 local route/viewport checks; no horizontal document overflow or uncaught page errors |
 | `npm.cmd run fx:refresh` with local replica configuration | backend | Actual ECB reference retrieved and cached: 20 November 2026, EUR 1 = USD 1.0990 |
 
@@ -38,6 +46,8 @@ The production frontend main JavaScript chunk is approximately 384 kB before com
 12. USD/EUR switching, 10–500 bounds, keyboard range changes, numeric clamping, current reference text, a forced EUR conversion outage, disabled checkout on quote failure, and successful quote retry.
 13. All access resets the Free selection; all eligible IDs match the complete backend result across pages with no duplicates; paid/subject/level/search/reset combinations.
 14. Admin creates a new category and paid quiz, publishes it, edits its fee from 65 to 85 coins, verifies discovery/detail prices, unpublishes it and confirms exclusion, then republishes and confirms discovery.
+
+15. Quizzoora titles/canonical domain, full merchant/company/contact disclosures, five legal routes, loaded Visa/Mastercard logos and all policy layouts at five widths. Checkout coverage also requires current policy acceptance and verifies a downloaded order confirmation.
 
 ## Final dashboard and quiz-pricing audit
 

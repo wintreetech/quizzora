@@ -12,6 +12,7 @@ import {
   clearParticipationKey,
 } from "../lib";
 import { Gate } from "./Player";
+import { business } from "../business";
 export function useWallet() {
   const { user } = useApp();
   return useQuery({
@@ -320,6 +321,10 @@ export function PurchaseStatus() {
       </p>
       <div className="purchase-order-details">
         <div>
+          <span>Seller</span>
+          <b>{p.merchant?.company || business.company}</b>
+        </div>
+        <div>
           <span>Package</span>
           <b>{p.packageName}</b>
         </div>
@@ -333,10 +338,46 @@ export function PurchaseStatus() {
         </div>
         <div>
           <span>Order reference</span>
-          <code>{p.merchantRef.slice(0, 24)}…</code>
+          <code>{p.merchantRef}</code>
         </div>
       </div>
       <div className="result-buttons">
+        <button
+          className="btn outline"
+          onClick={() => {
+            const merchant = p.merchant || business;
+            const content = [
+              "Quizzoora order confirmation",
+              `Seller: ${merchant.company}`,
+              `Address: ${merchant.address}, ${merchant.country}`,
+              `Website: ${merchant.website}`,
+              `Support: ${merchant.supportEmail}`,
+              `Order reference: ${p.merchantRef}`,
+              `Created: ${new Date(p.createdAt).toISOString()}`,
+              `Status: ${p.status}`,
+              `Order total: ${money(p.amountMinor, p.currency)}`,
+              `Coins: ${p.coins}`,
+              `Delivered: ${p.creditedAt ? new Date(p.creditedAt).toISOString() : "Not confirmed"}`,
+              `Refunded amount: ${money(p.refundedMinor || 0, p.currency)}`,
+              `Policy version: ${p.policyAcceptance?.version || "Original order terms"}`,
+              "Purchase confirmation does not waive statutory consumer rights.",
+              `Terms: ${merchant.website}/legal/terms`,
+              `Refunds: ${merchant.website}/legal/refunds`,
+              `Digital delivery: ${merchant.website}/legal/payments`,
+            ].join("\n");
+            const url = URL.createObjectURL(
+              new Blob([content], { type: "text/plain;charset=utf-8" }),
+            );
+            const anchor = document.createElement("a");
+            anchor.href = url;
+            anchor.download = `quizzoora-order-${p.id}.txt`;
+            anchor.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }}
+        >
+          Save order confirmation
+          <Icon name="Download" size={18} />
+        </button>
         <Link
           className="btn primary"
           to={
@@ -369,6 +410,15 @@ export function PurchaseStatus() {
           </button>
         )}
       </div>
+      <p className="purchase-support">
+        Payment or delivery question?{" "}
+        <a
+          href={`mailto:${business.supportEmail}?subject=${encodeURIComponent(`Quizzoora order ${p.merchantRef}`)}`}
+        >
+          {business.supportEmail}
+        </a>{" "}
+        · <Link to="/legal/refunds">Refund & cancellation policy</Link>
+      </p>
     </div>
   );
 }

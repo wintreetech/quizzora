@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /organizer
+Disallow: /purchase/
+Disallow: /play/
+Disallow: /results/
+Sitemap: https://quizzoora.com/sitemap.xml

@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { randomBytes } from "node:crypto";
+import { readFile } from "node:fs/promises";
 const suffix = randomBytes(4).toString("hex");
 const password = randomBytes(20).toString("base64url");
 async function register(
@@ -23,7 +24,7 @@ async function register(
   if (organizer)
     await dialog.getByText("I’d also like to create quizzes").click();
   await dialog.getByRole("button", { name: "Create free account" }).click();
-  const guide = page.getByRole("dialog", { name: "Your Quizora guide" });
+  const guide = page.getByRole("dialog", { name: "Your Quizzoora guide" });
   await expect(guide).toBeVisible();
   if (skipTour) {
     await guide.getByRole("button", { name: "Skip tour" }).click();
@@ -559,6 +560,10 @@ test("coin plan checkout, signed gateway return, independent verification and pa
   await expect(page.locator(".receipt-coins > strong")).toContainText("550");
   await page.getByRole("button", { name: "Review purchase" }).click();
   await expect(page.getByRole("dialog")).toContainText("€25.00");
+  await expect(
+    page.getByRole("button", { name: "Continue to pay €25.00" }),
+  ).toBeDisabled();
+  await page.getByRole("dialog").getByRole("checkbox").check();
   await page.getByRole("button", { name: "Continue to pay €25.00" }).click();
   await expect(
     page.getByRole("heading", { name: "TransactWorld test checkout" }),
@@ -571,6 +576,19 @@ test("coin plan checkout, signed gateway return, independent verification and pa
     page.getByText("550 coins were added.", { exact: false }),
   ).toBeVisible();
   const orderId = page.url().split("/").pop();
+  await expect(page.locator(".purchase-order-details")).toContainText(
+    "Farnexio OÜ",
+  );
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page
+      .getByRole("button", { name: "Save order confirmation", exact: true })
+      .click(),
+  ]);
+  const confirmation = await readFile((await download.path())!, "utf8");
+  expect(confirmation).toContain("Farnexio OÜ");
+  expect(confirmation).toContain("supprt@quizzoora.com");
+  expect(confirmation).toContain("Policy version: 2026-11-30");
   expect(
     (await (await page.request.get(`${backend}/wallet`)).json()).balance,
   ).toBe(550);
@@ -621,11 +639,96 @@ test("coin plan checkout, signed gateway return, independent verification and pa
   await operator.close();
 });
 
+test("Quizzoora merchant identity, policies and card-network footer work on every screen size", async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  await expect(page).toHaveTitle(/Quizzoora/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://quizzoora.com/",
+  );
+  const footer = page.getByRole("contentinfo", { name: "Quizzoora footer" });
+  await expect(footer).toContainText("Farnexio OÜ");
+  await expect(footer).toContainText("Kalevipoja põik 3-39");
+  await expect(
+    footer.getByRole("link", { name: "supprt@quizzoora.com", exact: true }),
+  ).toHaveAttribute("href", "mailto:supprt@quizzoora.com");
+  for (const brand of ["Visa", "Mastercard"]) {
+    await expect(
+      footer.getByRole("img", { name: brand, exact: true }),
+    ).toBeVisible();
+  }
+  expect(
+    await footer
+      .locator("img")
+      .evaluateAll((images) =>
+        images.every(
+          (image) =>
+            (image as HTMLImageElement).complete &&
+            (image as HTMLImageElement).naturalWidth > 0,
+        ),
+      ),
+  ).toBe(true);
+  for (const [route, title] of [
+    ["terms", "Terms & conditions"],
+    ["privacy", "Privacy policy"],
+    ["refunds", "Refund & cancellation policy"],
+    ["cookies", "Cookies & browser storage"],
+    ["payments", "Payments & digital delivery"],
+  ]) {
+    await page.goto(`/legal/${route}`);
+    await expect(
+      page.getByRole("heading", { name: title, exact: true }),
+    ).toBeVisible();
+    await expect(page.locator(".policy-merchant")).toContainText("Farnexio OÜ");
+    await expect(page.locator(".policy-date")).toContainText(
+      "30 November 2026",
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://quizzoora.com/legal/${route}`,
+    );
+    await expect(page.locator("main")).not.toContainText(
+      "Pre-launch policy draft",
+    );
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        `${route} at ${width}px`,
+      ).toBe(width);
+    }
+  }
+  await page.goto("/help");
+  await expect(page.locator(".contact-card")).toContainText(
+    "supprt@quizzoora.com",
+  );
+  await page.goto("/");
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.locator("h1").first().click();
+    await footer.scrollIntoViewIfNeeded();
+    await footer.screenshot({
+      path: `artifacts/review/quizzoora-footer-${width}.png`,
+    });
+  }
+  await page.goto("/legal/terms");
+  await page.screenshot({
+    path: "artifacts/review/quizzoora-terms-desktop.png",
+    fullPage: true,
+  });
+  expect(errors).toEqual([]);
+});
+
 test("first signup opens a resumable guide and completed users can replay it from Help", async ({
   page,
 }) => {
   await register(page, "guided", false, false);
-  const guide = page.getByRole("dialog", { name: "Your Quizora guide" });
+  const guide = page.getByRole("dialog", { name: "Your Quizzoora guide" });
   await expect(
     guide.getByRole("heading", { name: "Your next great round starts here." }),
   ).toBeVisible();

@@ -4,6 +4,7 @@ import { createHash, timingSafeEqual, randomBytes } from "node:crypto";
 import { isIP } from "node:net";
 import { z } from "zod";
 import { config } from "../config.js";
+import { business } from "../business.js";
 import { PaymentOrder, PaymentEvent, CoinPackage, Audit } from "../models.js";
 import { HttpError, hash, locked } from "../utils.js";
 import { atomic, ledger } from "./wallet.js";
@@ -124,7 +125,7 @@ export function buildCheckout(order: any, ip: string) {
       merchantTransactionId: order.merchantRef,
       merchantRedirectUrl: redirect,
       notificationUrl: `${config.apiUrl}/api/payments/transactworld/notify/${order.merchantRef}`,
-      orderDescription: `${order.coins} Quizora non-redeemable virtual coins`,
+      orderDescription: `${order.coins} Quizzoora non-redeemable virtual coins`,
       checksum: requestChecksum(amount, order.merchantRef, redirect),
     },
   };
@@ -272,20 +273,90 @@ export async function createCustomCoinOrder(
     return buildCheckout(order, ip);
   });
 }
-export async function createBudgetCoinOrder(userId: string, input: unknown, ip: string) {
-  const data = z.object({ confirmed: z.literal(true), amountMinor: z.number().int().positive(), currency: z.enum(["USD", "EUR"]), coins: z.number().int().positive(), pricingVersion: z.string().regex(/^[a-f0-9]{64}$/), requestKey: z.string().regex(/^[A-Za-z0-9_-]{16,100}$/) }).parse(input);
+export async function createBudgetCoinOrder(
+  userId: string,
+  input: unknown,
+  ip: string,
+) {
+  const data = z
+    .object({
+      confirmed: z.literal(true),
+      termsAccepted: z.boolean().optional(),
+      policyVersion: z.string().max(32).optional(),
+      amountMinor: z.number().int().positive(),
+      currency: z.enum(["USD", "EUR"]),
+      coins: z.number().int().positive(),
+      pricingVersion: z.string().regex(/^[a-f0-9]{64}$/),
+      requestKey: z.string().regex(/^[A-Za-z0-9_-]{16,100}$/),
+    })
+    .parse(input);
   return locked(`checkout:${userId}:${data.requestKey}`, async () => {
-    const previous = await PaymentOrder.findOne({ userId, requestKey: data.requestKey });
+    const previous = await PaymentOrder.findOne({
+      userId,
+      requestKey: data.requestKey,
+    });
     if (previous) {
-      if (previous.packageSnapshot.purchaseKind !== "budget" || previous.coins !== data.coins || previous.currency !== data.currency || previous.amountMinor !== data.amountMinor || previous.packageSnapshot.pricingVersion !== data.pricingVersion)
-        throw new HttpError(409, "This purchase key belongs to a different selection.");
-      return previous.status === "PENDING" ? buildCheckout(previous, ip) : { orderId: String(previous._id), status: previous.status };
+      if (
+        previous.packageSnapshot.purchaseKind !== "budget" ||
+        previous.coins !== data.coins ||
+        previous.currency !== data.currency ||
+        previous.amountMinor !== data.amountMinor ||
+        previous.packageSnapshot.pricingVersion !== data.pricingVersion
+      )
+        throw new HttpError(
+          409,
+          "This purchase key belongs to a different selection.",
+        );
+      return previous.status === "PENDING"
+        ? buildCheckout(previous, ip)
+        : { orderId: String(previous._id), status: previous.status };
     }
+    if (data.termsAccepted !== true)
+      throw new HttpError(
+        400,
+        "Review the terms, refund and digital delivery policies before confirming this purchase.",
+      );
+    if (data.policyVersion !== business.policyVersion)
+      throw new HttpError(
+        409,
+        "The purchase policies changed. Reopen the store and review the current policies.",
+      );
     const quote = await quoteBudget(data.amountMinor, data.currency);
-    if (quote.coins !== data.coins || quote.pricingVersion !== data.pricingVersion)
-      throw new HttpError(409, "The price or currency reference changed. Review your updated total before confirming.");
-    if (!gatewayConfig().currencies.includes(quote.currency)) throw new HttpError(503, "This currency is not enabled for checkout.");
-    const draft = { userId, packageId: quote.productId, packageSnapshot: { name: "Wallet top-up", purchaseKind: "budget", coins: quote.coins, bonusCoins: 0, pricingVersion: quote.pricingVersion, sourceVersions: quote.sourceVersions }, coins: quote.coins, amountMinor: quote.amountMinor, currency: quote.currency, merchantRef: randomBytes(32).toString("hex"), requestKey: data.requestKey, checkoutExpiresAt: new Date(Date.now() + 30 * 60000) };
+    if (
+      quote.coins !== data.coins ||
+      quote.pricingVersion !== data.pricingVersion
+    )
+      throw new HttpError(
+        409,
+        "The price or currency reference changed. Review your updated total before confirming.",
+      );
+    if (!gatewayConfig().currencies.includes(quote.currency))
+      throw new HttpError(503, "This currency is not enabled for checkout.");
+    const draft = {
+      userId,
+      packageId: quote.productId,
+      packageSnapshot: {
+        name: "Wallet top-up",
+        purchaseKind: "budget",
+        merchant: business,
+        policyAcceptance: {
+          version: business.policyVersion,
+          acceptedAt: new Date(),
+          termsAccepted: true,
+          withdrawalRightWaived: false,
+        },
+        coins: quote.coins,
+        bonusCoins: 0,
+        pricingVersion: quote.pricingVersion,
+        sourceVersions: quote.sourceVersions,
+      },
+      coins: quote.coins,
+      amountMinor: quote.amountMinor,
+      currency: quote.currency,
+      merchantRef: randomBytes(32).toString("hex"),
+      requestKey: data.requestKey,
+      checkoutExpiresAt: new Date(Date.now() + 30 * 60000),
+    };
     buildCheckout(draft, ip);
     const order = await PaymentOrder.create(draft);
     return buildCheckout(order, ip);

@@ -43,6 +43,7 @@ import { saveMerchantIdentity } from "../services/merchant-settings.js";
 import { storePricing, quoteBudget } from "../services/budget-quotes.js";
 import { exchangeRate } from "../services/exchange-rates.js";
 import { Settings } from "../models.js";
+import { business } from "../business.js";
 export const economy = Router(),
   economyAdmin = Router(),
   gatewayCallbacks = Router();
@@ -76,6 +77,8 @@ export const paymentView = (p: any) => ({
   refundedCoins: p.reversedCoins,
   lastCheckedAt: p.lastCheckedAt,
   lastVerificationError: p.lastVerificationError,
+  merchant: p.packageSnapshot?.merchant || business,
+  policyAcceptance: p.packageSnapshot?.policyAcceptance || null,
 });
 economy.get("/coin-packages", async (_req, res) => {
   const packs = await CoinPackage.find().sort({ displayOrder: 1 });

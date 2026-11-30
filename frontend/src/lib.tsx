@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
+import { business } from "./business";
 import {
   X,
   Check,
@@ -299,8 +300,7 @@ export function SpendConfirmation({
           {event
             ? "One charge for this entry. Rejoining is included. Host cancellations restore the entry coins once."
             : "Refreshing or reconnecting to this attempt is included. A new attempt costs coins unless an included attempt remains. Verified launch failures can be restored or refunded."}{" "}
-          Incorrect answers, losing, and voluntary exits are not refundable.
-          Coins never affect scoring.
+          Incorrect answers, losing, and voluntary exits do not ordinarily qualify for an entry-coin restoration. Your statutory consumer rights remain unchanged. Coins never affect scoring.
         </p>
       </div>
       {error && <ErrorNote message={error} />}{" "}
@@ -723,7 +723,17 @@ function AuthModal({
           <>
             <label className="check-label">
               <input name="adult" type="checkbox" required />
-              I’m 18 or older and agree to the Terms & Privacy Policy.
+              <span>
+                I’m 18 or older and agree to the{" "}
+                <a href="/legal/terms" target="_blank" rel="noreferrer">
+                  Terms & conditions
+                </a>
+                . I have read the{" "}
+                <a href="/legal/privacy" target="_blank" rel="noreferrer">
+                  Privacy policy
+                </a>
+                .
+              </span>
             </label>
             <label className="check-label">
               <input name="organizer" type="checkbox" />
@@ -924,7 +934,18 @@ export function Empty({
 }
 export function useTitle(title: string) {
   useEffect(() => {
-    document.title = `${title} · Quizora`;
+    document.title = `${title} · ${business.name}`;
+    const canonical = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
+    if (canonical)
+      canonical.href = `${business.website}${window.location.pathname}`;
+    document
+      .querySelector('meta[property="og:url"]')
+      ?.setAttribute(
+        "content",
+        `${business.website}${window.location.pathname}`,
+      );
   }, [title]);
 }
 export const categoryIcons: Record<string, keyof typeof icons> = {

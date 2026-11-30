@@ -856,7 +856,7 @@ function ConnectGateway({
         <summary>Where do I find these details?</summary>
         <p>
           Use your TransactWorld onboarding information. The merchant login is
-          your payment-provider username, not your Quizora email. Partner ID is
+          your payment-provider username, not your Quizzoora email. Partner ID is
           assigned by TransactWorld and is different from Member ID.
         </p>
         <p>

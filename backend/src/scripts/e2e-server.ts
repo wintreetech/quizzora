@@ -141,7 +141,9 @@ fixture.post("/__e2e/shutdown", (req, res) => {
   res.json({ ok: true });
   setTimeout(() => void close(), 100);
 });
-fixture.use(createApp());
+// All browser contexts share a loopback IP. The full route/viewport sweep exceeds
+// normal human traffic; keep its allowance inside this isolated fixture only.
+fixture.use(createApp({ apiRequestLimit: 3000 }));
 const server = createServer(fixture);
 const io = setupRealtime(server);
 let ticking = false;

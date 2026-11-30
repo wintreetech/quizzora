@@ -50,7 +50,7 @@ const paymentTimer = setInterval(async () => {
 }, 60000);
 server.listen(config.port, "0.0.0.0", () =>
   console.info(
-    `Quizora API ${config.production ? config.apiUrl : `http://localhost:${config.port}`}`,
+    `Quizzoora API ${config.production ? config.apiUrl : `http://localhost:${config.port}`}`,
   ),
 );
 let stopping = false;

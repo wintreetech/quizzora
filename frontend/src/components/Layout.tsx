@@ -88,6 +88,7 @@ export default function Layout() {
     privacy: "Privacy policy",
     refunds: "Refund policy",
     cookies: "Cookies & storage",
+    payments: "Payments & delivery",
   };
   const title = location.pathname.startsWith("/legal/")
     ? legalTitles[location.pathname.split("/")[2]] || "Legal information"
@@ -174,13 +175,11 @@ export default function Layout() {
         aria-label="Main navigation"
       >
         <div className="brand-row">
-          <Link to="/" className="brand" aria-label="Quizora home">
+          <Link to="/" className="brand" aria-label="Quizzoora home">
             <span className="brand-mark">
               q<em>✦</em>
             </span>
-            <span className="brand-word">
-              quizora<span>®</span>
-            </span>
+            <span className="brand-word">quizzoora</span>
           </Link>
           <button
             className="icon-btn sidebar-close"

@@ -8,7 +8,7 @@ const steps = [
     label: "WELCOME",
     title: "Your next great round starts here.",
     description:
-      "Welcome to Quizora. Explore what interests you, challenge what you know, and play at your own pace. A few quick pointers will get you ready.",
+      "Welcome to Quizzoora. Explore what interests you, challenge what you know, and play at your own pace. A few quick pointers will get you ready.",
   },
   {
     icon: "Compass",
@@ -99,13 +99,13 @@ export function OnboardingTour({
     }
   }
   return (
-    <Modal title="Your Quizora guide" close={() => void finish("skipped")} wide>
+    <Modal title="Your Quizzoora guide" close={() => void finish("skipped")} wide>
       <div className="onboarding-tour">
         <div className="tour-topline">
           <span className="eyebrow">
             {user
               ? `HELLO, ${user.displayName.split(" ")[0].toUpperCase()}`
-              : "YOUR QUIZORA GUIDE"}
+              : "YOUR QUIZZOORA GUIDE"}
           </span>
           <span>
             {index + 1} / {steps.length}

@@ -1,15 +1,18 @@
 # Client approval checklist
 
-Prepared 23 November 2026. Engineering verification is evidence for review; it does not substitute for client sign-off.
+Updated 30 November 2026. Engineering verification is evidence for review; it does not substitute for client sign-off.
 
 | Area | Engineering state | Client acceptance |
 | --- | --- | --- |
+| Quizzoora/domain branding and Farnexio OÜ footer/support identity | Implemented; owner confirmed the support mailbox | Pending |
+| Terms, Privacy, Refund & cancellation, Cookies and Payments/delivery | Implemented with current source review | Legal/operator sign-off required |
+| Explicit versioned purchase-policy acceptance and saved confirmation | Automated backend/browser coverage | Pending |
 | Midnight/blue player workspace, progress hero, category artwork, discovery and wallet sidebar | Implemented; desktop/mobile screenshots available | Pending client review |
 | Complete All catalogue: 38 published / 12 free / 26 paid, full ID/page comparison and combined filters | Integration and browser coverage | Pending |
 | Explicit pricing, invalid-price review, preserved Admin prices, versioned edits | Integration and browser coverage | Pending |
 | Admin create/category/publish/unpublish/search/access filters and counts | Integration and browser coverage | Pending |
 | Clear free-play action, categories and three-step explanation | Implemented and browser tested | Pending |
-| Public How Quizora Works page, Help and footer links | Implemented and browser tested | Pending |
+| Public How Quizzoora Works page, Help and footer links | Implemented and browser tested | Pending |
 | Signup, login, profile, sessions and logout | Automated integration/browser coverage | Pending |
 | Existing onboarding: saved progress, skip, completion, replay, keyboard/modal behavior | Automated coverage, mobile review | Pending |
 | Expanded content: 30 quizzes / 120 questions / ten categories / three levels each | Seed validation, uniqueness and data-preservation tests | Pending content review |
@@ -26,7 +29,7 @@ Prepared 23 November 2026. Engineering verification is evidence for review; it d
 | Build/type checks and production dependency audit | Passed at delivery; see QA report | Review environment and versions |
 | Accessible controls, focus handling and reduced motion | Implemented and targeted keyboard/layout checks | Full screen-reader/contrast audit pending |
 | Public HTTPS hosting and provider callbacks | Configuration prepared; not deployed | **Blocked** |
-| SMTP delivery, support contact, legal wording, backups and operations | Require environment/owner approval and operational tests | **Blocked for production approval** |
+| SMTP delivery, support contact, registered-company/tax confirmation, legal review, backups and operations | Require environment/owner approval and operational tests | **Blocked for production approval** |
 
 ## Approval recommendation
 

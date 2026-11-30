@@ -34,6 +34,7 @@ import { getQuizPricing } from "../services/pricing.js";
 import { discoverQuizzes } from "../services/catalogue.js";
 import { quizCategories } from "../services/categories.js";
 import { publicStandings } from "../services/standings.js";
+import { business } from "../business.js";
 export const api = Router();
 export const quizSummary = (q: any) => ({
   id: id(q),
@@ -59,8 +60,8 @@ api.get("/config", async (_req, res) => {
   const settings = await Settings.findOne({ key: "public" });
   res.json({
     categories: await quizCategories(),
-    supportEmail:
-      settings?.value?.supportEmail || process.env.SUPPORT_EMAIL || null,
+    supportEmail: business.supportEmail,
+    business,
     announcement: settings?.value?.announcement || "",
     billingEnabled: false,
     requireEmailVerification: config.verify,

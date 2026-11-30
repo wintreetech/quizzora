@@ -1,6 +1,8 @@
-# Deploy Quizora on Render with MongoDB Atlas
+# Deploy Quizzoora on Render with MongoDB Atlas
 
 This guide uses two services from the same repository: a Node Web Service for `backend` and a Static Site for `frontend`. All configuration files remain inside those two folders. Your database password belongs only in Render's backend environment. Rotate any database password shared in chat before using it for the live deployment.
+
+The selected public domain is **quizzoora.com**, operated by **Farnexio OÜ**, with support at **supprt@quizzoora.com**. See [the domain and policy handoff](QUIZZOORA_DOMAIN_AND_POLICIES.md) for the exact custom-domain setup and remaining merchant checks.
 
 ## Service settings
 
@@ -25,7 +27,7 @@ For a Blueprint, choose **`backend/render.yaml`** as the Blueprint file path dur
 2. Create the **frontend Static Site** with the settings above. It can build before the API is connected; do not test account features until step 6. Copy its actual assigned HTTPS URL from Render.
 3. Create the **backend Web Service**. Add the backend variables below, using the actual frontend URL for `APP_ORIGIN`. Add the Web Service's outbound IP ranges to Atlas Network Access. Ensure the Atlas database user has the necessary read/write and index permissions for the `quizora` database.
 4. Deploy the backend and copy its actual assigned HTTPS URL. The app automatically uses Render's `RENDER_EXTERNAL_URL` as the default public callback origin. You can explicitly set `API_PUBLIC_URL` to the backend URL, especially if using a custom domain.
-5. Visit `https://YOUR-BACKEND-HOST/api/health`. Success is `{"status":"ok"}`. The backend root `/` is an API, so it does not render the Quizora website.
+5. Visit `https://YOUR-BACKEND-HOST/api/health`. Success is `{"status":"ok"}`. The backend root `/` is an API, so it does not render the Quizzoora website.
 6. Set frontend `VITE_API_URL` to that backend origin and **rebuild/redeploy the frontend**. This is a Vite build-time variable. For example `https://YOUR-BACKEND-HOST`, with no `/api` suffix.
 7. Add the Static Site rewrite rule: Source `/*`, Destination `/index.html`, Action `Rewrite`. It is already included if using the Blueprint. Refresh `/dashboard`, `/store` and `/how-it-works` directly to confirm client routing.
 8. Create the first administrator and review store pricing as described below. Verify signup → tour → free quiz → results → Dashboard, then organizer/live and Admin functions against the actual public URLs.
@@ -61,7 +63,7 @@ Replace the three uppercase placeholders with real values; they are not literal 
 The Atlas URI format is:
 
 ```text
-mongodb+srv://DB_USER:NEW_PASSWORD@CLUSTER_HOST/quizora?retryWrites=true&w=majority&appName=Quizora
+mongodb+srv://DB_USER:NEW_PASSWORD@CLUSTER_HOST/quizora?retryWrites=true&w=majority&appName=Quizzoora
 ```
 
 Use Atlas's generated connection string and URL-encode reserved characters in the password. The app also uses `DATABASE_NAME=quizora` explicitly. The Atlas website account and the database username/password are different credentials.

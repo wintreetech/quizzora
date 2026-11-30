@@ -14,6 +14,7 @@ import {
 import { Gate } from "./Player";
 import { QuestionBank } from "./Organizer";
 import AdminQuizManagement from "../components/AdminQuizManagement";
+import { business } from "../business";
 import {
   EconomyAdmin,
   EconomyDashboard,
@@ -556,11 +557,8 @@ export function Admin() {
                 <input
                   type="email"
                   name="supportEmail"
-                  defaultValue={
-                    data?.items.find((i: any) => i.key === "public")?.value
-                      ?.supportEmail || ""
-                  }
-                  placeholder="Your configured support address"
+                  value={business.supportEmail}
+                  readOnly
                 />
               </label>
               <label>

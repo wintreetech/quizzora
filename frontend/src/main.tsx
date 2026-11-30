@@ -48,7 +48,7 @@ import "./client-polish.css";
 import "./premium.css";
 import "./player-workspace.css";
 import "./footer.css";
-import HowQuizoraWorks from "./pages/HowItWorks";
+import HowQuizzooraWorks from "./pages/HowItWorks";
 import { PlayerHome, PlayerActivity } from "./pages/PlayerHome";
 document.documentElement.dataset.theme =
   localStorage.getItem("quizora-theme") || "light";
@@ -93,7 +93,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
                 <Route path="wallet" element={<WalletPage />} />
                 <Route path="purchase/:id" element={<PurchaseStatus />} />
                 <Route path="help" element={<Help />} />
-                <Route path="how-it-works" element={<HowQuizoraWorks />} />
+                <Route path="how-it-works" element={<HowQuizzooraWorks />} />
                 <Route path="legal/:type" element={<Legal />} />
                 <Route path="settings" element={<Settings />} />
                 <Route path="reset-password" element={<ResetPassword />} />

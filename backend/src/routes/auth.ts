@@ -149,7 +149,7 @@ auth.post("/forgot-password", async (req, res) => {
     });
     await sendMail(
       email,
-      "Reset your Quizora password",
+      "Reset your Quizzoora password",
       `Reset your password within 30 minutes: ${config.origin}/reset-password?token=${raw}`,
     );
   }
@@ -192,7 +192,7 @@ auth.post("/send-verification", async (req, res) => {
   });
   await sendMail(
     req.user.email,
-    "Verify your Quizora email",
+    "Verify your Quizzoora email",
     `Verify your email: ${config.origin}/verify-email?token=${raw}`,
   );
   res.json({ ok: true });
