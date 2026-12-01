@@ -135,7 +135,7 @@ export function WalletPage() {
               title="A fresh start, clearly recorded."
               description="Coin purchases, quiz entries, refunds, and support adjustments will appear here. Free quizzes are always a way in."
             >
-              <Link className="btn outline" to="/">
+              <Link className="btn outline" to="/explore">
                 Explore the arena <Icon name="ArrowRight" size={19} />
               </Link>
             </Empty>

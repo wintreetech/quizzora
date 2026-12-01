@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Provider } from "./lib";
 import Layout from "./components/Layout";
 import Discover from "./pages/Discover";
+import Landing from "./pages/Landing";
 import { QuizDetail, QuizPlayer, Results } from "./pages/Quiz";
 import { Live, LiveRoom } from "./pages/Live";
 import {
@@ -40,6 +41,7 @@ const Admin = React.lazy(() =>
 );
 import { Tournaments, TournamentDetail } from "./pages/Tournaments";
 import { CoinStore, WalletPage, PurchaseStatus } from "./pages/Economy";
+import "./fonts.css";
 import "./styles.css";
 import "./responsive.css";
 import "./identity.css";
@@ -48,6 +50,7 @@ import "./client-polish.css";
 import "./premium.css";
 import "./player-workspace.css";
 import "./footer.css";
+import "./landing.css";
 import HowQuizzooraWorks from "./pages/HowItWorks";
 import { PlayerHome, PlayerActivity } from "./pages/PlayerHome";
 document.documentElement.dataset.theme =
@@ -69,8 +72,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
             fallback={<div className="page-gate">Loading your workspace…</div>}
           >
             <Routes>
+              <Route path="/" element={<Landing />} />
               <Route element={<Layout />}>
-                <Route index element={<Discover />} />
+                <Route path="explore" element={<Discover />} />
                 <Route path="quiz/:id" element={<QuizDetail />} />
                 <Route path="play/:id" element={<QuizPlayer />} />
                 <Route path="results/:id" element={<Results />} />

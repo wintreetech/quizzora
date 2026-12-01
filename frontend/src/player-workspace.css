@@ -16,10 +16,10 @@
 }
 body {
   background: var(--bg);
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--font-body);
 }
 :root {
-  --heading: Inter, system-ui, sans-serif;
+  --heading: var(--font-body);
   --muted: #65738c;
 }
 .sidebar .account-text b,

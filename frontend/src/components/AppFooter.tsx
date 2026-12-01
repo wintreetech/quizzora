@@ -6,7 +6,7 @@ const groups = [
   {
     title: "Explore",
     links: [
-      ["Explore quizzes", "/"],
+      ["Explore quizzes", "/explore"],
       ["Leaderboard", "/leaderboard"],
       ["Live competitions", "/live"],
       ["Tournaments", "/tournaments"],

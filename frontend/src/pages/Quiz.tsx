@@ -86,7 +86,7 @@ export function QuizDetail() {
   const configured = quizPricingReady(q.pricing);
   return (
     <div className="detail-page">
-      <Link to="/" className="back-link">
+      <Link to="/explore" className="back-link">
         <Icon name="ArrowRight" className="back-arrow" size={16} /> Back to
         discovering
       </Link>
@@ -746,7 +746,7 @@ export function Results() {
           >
             <Icon name="Copy" size={16} /> Share my result
           </button>
-          <Link className="text-btn" to="/">
+          <Link className="text-btn" to="/explore">
             Find my next quiz <Icon name="ArrowRight" size={16} />
           </Link>
         </div>

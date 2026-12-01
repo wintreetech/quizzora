@@ -377,7 +377,7 @@ export function NotFound() {
       <span className="eyebrow">A QUESTION WITHOUT AN ANSWER</span>
       <h1>This page took a curious turn.</h1>
       <p>Let’s find you something good instead.</p>
-      <Link className="btn primary" to="/">
+      <Link className="btn primary" to="/explore">
         Back to discovering <Icon name="ArrowRight" size={17} />
       </Link>
     </div>

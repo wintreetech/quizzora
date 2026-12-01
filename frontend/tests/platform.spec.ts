@@ -31,12 +31,89 @@ async function register(
     await expect(guide).not.toBeVisible();
   }
 }
+
+test("visitors see the landing page, can browse quizzes, and enter their dashboard after authentication", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".landing-hero h1")).toContainText(
+    "How much do",
+  );
+  await expect(page.locator(".sidebar")).toHaveCount(0);
+  await expect(page.locator(".landing-featured-quiz")).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page
+    .getByRole("button", { name: "Open navigation", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Close navigation", exact: true }),
+  ).toHaveAttribute("aria-expanded", "true");
+  await page
+    .locator(".landing-nav")
+    .getByRole("link", { name: "How it works", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Open navigation", exact: true }),
+  ).toHaveAttribute("aria-expanded", "false");
+  await page
+    .locator(".landing-hero-actions")
+    .getByRole("link", { name: "Explore quizzes", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/explore$/);
+  await expect(page.locator(".quiz-card")).toHaveCount(8);
+  await page.goto("/?category=Technology&access=paid");
+  await expect(page).toHaveURL(/\/explore\?category=Technology&access=paid/);
+  await expect(page.getByLabel("Quiz category", { exact: true })).toHaveValue(
+    "Technology",
+  );
+  await expect(page.locator(".quiz-price.free")).toHaveCount(0);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await register(page, "landing_member");
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.locator(".player-welcome h1")).toContainText(
+    "landing_member",
+  );
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(page.locator(".landing-hero h1")).toBeVisible();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog
+    .getByLabel("Email address")
+    .fill(`landing_member_${suffix}@example.test`);
+  await dialog.getByLabel("Password", { exact: true }).fill(password);
+  await dialog.getByRole("button", { name: "Let’s play", exact: true }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+});
+
+test("signing in from a quiz preserves the requested attempt instead of redirecting to the dashboard", async ({
+  page,
+}) => {
+  await register(page, "entry_member");
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  const quizzes = await (
+    await page.request.get("http://localhost:4100/api/quizzes?access=free")
+  ).json();
+  await page.goto(`/quiz/${quizzes.items[0].id}`);
+  await page
+    .getByRole("button", { name: "Let’s see what you know", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await dialog
+    .getByLabel("Email address")
+    .fill(`entry_member_${suffix}@example.test`);
+  await dialog.getByLabel("Password", { exact: true }).fill(password);
+  await dialog.getByRole("button", { name: "Let’s play", exact: true }).click();
+  await expect(page).toHaveURL(/\/play\//);
+  await expect(page.locator(".answer-option").first()).toBeVisible();
+});
 test("discovery search, filters, bookmarks, mobile drawer, and themes", async ({
   page,
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/explore");
   await expect(page.locator(".quiz-card")).toHaveCount(8);
   await page
     .getByLabel("Quiz category", { exact: true })
@@ -231,9 +308,7 @@ test("admin sign-in, real statistics, user table, audit, and guarded access chan
   page,
 }) => {
   await page.goto("/");
-  await page
-    .getByRole("button", { name: "Your curious side Sign in to make it yours" })
-    .click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   const d = page.getByRole("dialog");
   await d.getByLabel("Email address").fill("browser-admin@example.test");
   await d
@@ -980,9 +1055,7 @@ test("public recovery routes, player restrictions, every admin section and brows
   await expect(
     page.getByRole("button", { name: "Get started", exact: true }),
   ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Your curious side Sign in to make it yours" })
-    .click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   const login = page.getByRole("dialog");
   await login.getByLabel("Email address").fill("browser-admin@example.test");
   await login
@@ -1159,9 +1232,7 @@ test("Admin creates a category, publishes a paid quiz and changes its price thro
 }) => {
   test.setTimeout(90000);
   await page.goto("/");
-  await page
-    .getByRole("button", { name: "Your curious side Sign in to make it yours" })
-    .click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   const login = page.getByRole("dialog");
   await login.getByLabel("Email address").fill("browser-admin@example.test");
   await login

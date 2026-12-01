@@ -83,3 +83,7 @@ Use [QA_REPORT.md](QA_REPORT.md), [CLIENT_APPROVAL_CHECKLIST.md](CLIENT_APPROVAL
 ## Custom domain and merchant notices
 
 The site name is Quizzoora at https://quizzoora.com. Farnexio OÜ is displayed with the owner-supplied Tallinn address and supprt@quizzoora.com. Footer links open five completed policy pages. New purchase review includes seller details and an unchecked Terms/refund/delivery acceptance box; the order snapshots the accepted version. Purchase status offers Save order confirmation. These controls do not waive statutory withdrawal rights or claim card-network certification. See [domain setup and final acceptance gates](QUIZZOORA_DOMAIN_AND_POLICIES.md).
+
+## Public homepage and dashboard entry
+
+The root URL now opens the public landing page for signed-out visitors, with no account sidebar. The full quiz catalogue is at `/explore`; the private player workspace stays at `/dashboard`. Landing-page signup and sign-in lead into the dashboard, and returning signed-in visitors opening `/` go directly there. First-account onboarding remains available. Login requested from a quiz keeps the requested attempt flow. Existing `/?category=...`, `/?q=...` and other catalogue-filter links redirect to `/explore` with their filters preserved. Sign-out returns to the public landing page. Deploy the updated frontend build on Render to publish this routing change; the backend/API origin is unchanged.

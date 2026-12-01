@@ -65,7 +65,7 @@ export function Achievements() {
           <h1>Your achievements</h1>
           <p>Real milestones from your completed quizzes.</p>
         </div>
-        <Link to="/" className="btn primary">
+        <Link to="/explore" className="btn primary">
           Explore quizzes
         </Link>
       </div>
@@ -94,7 +94,7 @@ export function Leaderboard() {
             here.
           </p>
         </div>
-        <Link className="btn primary" to="/">
+        <Link className="btn primary" to="/explore">
           Make my mark <Icon name="ArrowUpRight" size={17} />
         </Link>
       </div>
@@ -144,7 +144,7 @@ export function Leaderboard() {
           title="The top spot is wide open."
           description="No completed quizzes in this period yet. Go on, set the pace."
         >
-          <Link className="btn primary" to="/">
+          <Link className="btn primary" to="/explore">
             Play my first round <Icon name="ArrowRight" size={17} />
           </Link>
         </Empty>
@@ -426,7 +426,7 @@ export function Challenges() {
           <h1>Challenge accepted?</h1>
           <p>Same quiz. Your own pace. A little something to talk about.</p>
         </div>
-        <Link className="btn primary" to="/">
+        <Link className="btn primary" to="/explore">
           Find a quiz to share <Icon name="ArrowUpRight" size={17} />
         </Link>
       </div>
@@ -468,7 +468,7 @@ export function Challenges() {
           title="A little rivalry starts with a link."
           description="Open any quiz and choose Challenge a friend. We’ll make the invitation."
         >
-          <Link className="btn primary" to="/">
+          <Link className="btn primary" to="/explore">
             Find the perfect challenge <Icon name="ArrowRight" size={17} />
           </Link>
         </Empty>

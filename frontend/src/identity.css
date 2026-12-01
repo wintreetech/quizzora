@@ -48,7 +48,7 @@
   --nav: #121e35;
   --mint: #eaf0ff;
   --green: #3256e8;
-  --heading: Inter, system-ui, sans-serif;
+  --heading: var(--font-body);
   --shadow: 0 14px 38px #14233e09;
 }
 body {

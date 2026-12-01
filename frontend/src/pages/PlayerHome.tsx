@@ -297,7 +297,7 @@ export function PlayerActivity() {
             Your completed solo rounds, real scores and answer explanations.
           </p>
         </div>
-        <Link className="btn primary" to="/">
+        <Link className="btn primary" to="/explore">
           Explore quizzes
         </Link>
       </div>
@@ -369,7 +369,7 @@ export function PlayerActivity() {
           title="Your first round is the beginning."
           description="Play a quiz to save its result and start tracking your progress."
         >
-          <Link to="/?access=free" className="btn primary">
+          <Link to="/explore?access=free" className="btn primary">
             Find a free quiz
           </Link>
         </Empty>

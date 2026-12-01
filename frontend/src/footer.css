@@ -4,7 +4,7 @@
   margin-top: 28px;
   background: var(--surface);
   border-top: 1px solid var(--line);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.65;
   color: var(--text);
@@ -424,7 +424,7 @@
   min-width: 0;
 }
 .contact-card {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
 }
 .contact-card p,
 .contact-card address,

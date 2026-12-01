@@ -135,7 +135,7 @@ export function CoinStore() {
   return (
     <div className="wallet-store">
       <div className="store-breadcrumb">
-        <Link to="/">Explore</Link>
+        <Link to="/explore">Explore</Link>
         <span>/</span>
         <span>Coin store</span>
       </div>
@@ -399,7 +399,9 @@ export function CoinStore() {
                   Coin purchases are temporarily unavailable. Your balance is
                   unchanged.
                 </p>
-                <Link to="/?access=free#quiz-list">Explore free quizzes</Link>
+                <Link to="/explore?access=free#quiz-list">
+                  Explore free quizzes
+                </Link>
               </div>
             )}
             {!!wallet?.reversalHold && (

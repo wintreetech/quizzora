@@ -15,7 +15,7 @@ Current normal-server verification on 30 November: `/api/health` returned health
 | Command | Directory | Result |
 | --- | --- | --- |
 | `npm.cmd test` | backend | **96 passed**, six test files |
-| `npm.cmd run test:e2e` | frontend | **15 passed**, Chromium browser journeys |
+| `npm.cmd run test:e2e` | frontend | **17 passed**, Chromium browser journeys |
 | `npm.cmd run test:e2e -- --grep "Admin creates\|adult registration"` | frontend | Two targeted journeys passed after correcting an exact-label browser selector and refreshing dashboard screenshots |
 | `npm.cmd run build` | backend | Passed, TypeScript compilation |
 | `npm.cmd run build` | frontend | Passed, TypeScript check and Vite production bundle |
@@ -23,7 +23,7 @@ Current normal-server verification on 30 November: `/api/health` returned health
 | `npm.cmd audit --omit=dev --json` | backend | Zero reported production vulnerabilities in the 23 November audit; dependencies unchanged |
 | `npm.cmd audit --omit=dev --json` | frontend | Zero reported production vulnerabilities in the 23 November audit; dependencies unchanged |
 | `npm.cmd run check:client` | backend | Passed; 43 frontend source/build text artifacts checked for configured backend credential values and removed payment-simulation labels |
-| `node scripts/review.mjs` | frontend | 35 local route/viewport checks; no horizontal document overflow or uncaught page errors |
+| `node scripts/review.mjs` | frontend | 40 local route/viewport checks, including landing and /explore; no horizontal document overflow or uncaught page errors |
 | `npm.cmd run fx:refresh` with local replica configuration | backend | Actual ECB reference retrieved and cached: 20 November 2026, EUR 1 = USD 1.0990 |
 
 Dependency audits required permitted registry network access; no dependencies were added or upgraded during this audit. Package scripts were extended without changing the dependency tree. The browser framework launches isolated test servers at 5175/4100 (frontend port can be overridden with `E2E_FRONTEND_PORT`) and a disposable MongoDB replica; its provider transport and exchange reference are fixtures. These tests never charge a real card or credit the normal application's wallets.
@@ -149,3 +149,17 @@ Screenshots are in `frontend/artifacts/review/`, including `dashboard-final-desk
 Use [CLIENT_DEMO_GUIDE.md](CLIENT_DEMO_GUIDE.md) for the client walkthrough, [CLIENT_APPROVAL_CHECKLIST.md](CLIENT_APPROVAL_CHECKLIST.md) for sign-off, [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md) for exact hosting variables and [DEPLOYMENT_READINESS.md](DEPLOYMENT_READINESS.md) for production gates.
 
 Selected factual/contract references reviewed: [ECB reference rate source and publication policy](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html), [BIPM SI base units](https://www.bipm.org/en/measurement-units/si-base-units), [National Archives Magna Carta](https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/), [ITTF 2026 laws](https://documents.ittf.sport/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf), and [TransactWorld merchant identity contract](https://docs.transactworld.com/merchant-api/api-specifications.php). Structural answer-key tests do not replace the client's final editorial review of all question content.
+
+## Public landing page and navigation update
+
+A separate public landing page now occupies `/`, with real priced quiz previews, subject discovery, an explanation of paid entry, coin-store information, Help and existing company/policy disclosures. `/explore` serves the complete catalogue; `/dashboard` remains the signed-in workspace. New browser coverage checks the mobile landing menu, signup/sign-in and returning-user redirects, sign-out, legacy catalogue URLs, and authentication from a requested quiz without losing that intent. Backend behavior and payment configuration were unchanged by this update.
+
+Artifacts: `frontend/artifacts/review/landing-desktop.png` and `landing-mobile.png`.
+
+Landing release verification: `npm.cmd run build` and `npm.cmd run lint` passed; `npm.cmd run test:e2e` passed all 17 journeys; `node scripts/review.mjs` passed all 40 route/viewport checks.
+
+### Premium landing design follow-up — 1 December 2026
+
+Replaced the initial landing presentation with ivory/forest colours, serif display typography, original SVG brand and subject artwork, editorial quiz previews, a split introduction to paid entry, and a wallet panel. Quiz titles, entry prices and availability still come from the API. Existing company disclosures, support, policy links and card-network logos remain in the footer. The design adds no external font or image requests and changes no payment behaviour.
+
+Follow-up verification: frontend production build and ESLint passed. Four selected browser journeys passed (50.1 seconds): landing navigation/authentication, requested-quiz login, responsive public pages, and merchant/policy/footer links. Local landing checks passed at 320, 390, 768, 1024 and 1440 pixels without horizontal overflow. Refreshed `landing-desktop.png`, `landing-mobile.png` and `landing-hero-premium.png` capture the new presentation. This follow-up did not deploy to Render or test a live card charge.

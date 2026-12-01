@@ -1,6 +1,6 @@
 /* Quizora: calm, task-first surfaces with an ink and evergreen identity. */
 :root { --bg: #f4f7f7; --surface: #fff; --surface-alt: #edf3f2; --text: #162e32; --muted: #607478; --line: #dce6e5; --accent: #08796d; --accent-dark: #056356; --purple: #08796d; --purple-dark: #056356; --lavender: #e2f3ee; --mint: #e2f3ee; --green: #08796d; --nav: #163a3b; --shadow: 0 8px 28px #153c3705; }
-body { font-family: Inter, system-ui, sans-serif; }
+body { font-family: var(--font-body); }
 .sidebar { background: #fff; border-color: var(--line); transition: none !important; }
 .nav-item { color: #526b6e; font-size: 15px; min-height: 44px; margin-bottom: 3px; }
 .nav-item.active, .nav-item:hover { color: #076c61; background: #e8f4ef; }

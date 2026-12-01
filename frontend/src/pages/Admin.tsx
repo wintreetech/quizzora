@@ -301,7 +301,7 @@ export function Admin() {
                       <td>
                         <Link
                           className="text-btn"
-                          to={`/?category=${encodeURIComponent(c.name)}`}
+                          to={`/explore?category=${encodeURIComponent(c.name)}`}
                         >
                           Explore category
                         </Link>

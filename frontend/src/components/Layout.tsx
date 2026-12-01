@@ -18,7 +18,7 @@ const links: {
   tag?: string;
 }[] = [
   { to: "/dashboard", label: "Dashboard", icon: "LayoutDashboard" },
-  { to: "/", label: "Explore quizzes", icon: "Compass" },
+  { to: "/explore", label: "Explore quizzes", icon: "Compass" },
   { to: "/activity", label: "My activity", icon: "Clock" },
   { to: "/leaderboard", label: "Leaderboard", icon: "Trophy" },
 ];
@@ -198,7 +198,7 @@ export default function Layout() {
             {workspaceLinks.map((item) => (
               <NavLink
                 to={item.to}
-                end={item.to === "/"}
+                end={item.to === "/explore"}
                 className={({ isActive }) =>
                   `nav-item ${(adminWorkspace || creatorWorkspace ? location.pathname + location.search === item.to || (!location.search && item === workspaceLinks[0]) : isActive) ? "active" : ""}`
                 }
@@ -389,7 +389,7 @@ export default function Layout() {
             className="global-search"
             onSubmit={(e) => {
               e.preventDefault();
-              navigate(`/?q=${encodeURIComponent(term)}`);
+              navigate(`/explore?q=${encodeURIComponent(term)}`);
             }}
           >
             <Icon name="Search" size={17} />
