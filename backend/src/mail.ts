@@ -17,7 +17,7 @@ export async function sendMail(to: string, subject: string, text: string) {
     replyTo: business.supportEmail,
     to,
     subject,
-    text: `${text}\n\n${business.name} · ${business.company}\n${business.address}, ${business.country}\n${business.website}\nSupport: ${business.supportEmail}`,
+    text: `${text}\n\n${business.name} · ${business.company}\n${business.address}, ${business.country}\n${business.website}\nSupport: ${business.supportEmail}\nTelephone: ${business.phone}`,
   });
   return true;
 }

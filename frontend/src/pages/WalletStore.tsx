@@ -447,6 +447,7 @@ export function CoinStore() {
           {business.address}, {business.country}
         </span>
         <a href={`mailto:${business.supportEmail}`}>{business.supportEmail}</a>
+        <a href={business.phoneHref}>{business.phone}</a>
         <div>
           <Link to="/legal/terms">Terms & conditions</Link>
           <Link to="/legal/refunds">Refund & cancellation</Link>
@@ -490,6 +491,7 @@ export function CoinStore() {
             <a href={`mailto:${business.supportEmail}`}>
               {business.supportEmail}
             </a>
+            <a href={business.phoneHref}>{business.phone}</a>
           </div>
           <label className="check-label checkout-policy-consent">
             <input

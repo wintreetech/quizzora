@@ -352,6 +352,7 @@ export function PurchaseStatus() {
               `Address: ${merchant.address}, ${merchant.country}`,
               `Website: ${merchant.website}`,
               `Support: ${merchant.supportEmail}`,
+              `Telephone: ${merchant.phone || business.phone}`,
               `Order reference: ${p.merchantRef}`,
               `Created: ${new Date(p.createdAt).toISOString()}`,
               `Status: ${p.status}`,
@@ -417,6 +418,7 @@ export function PurchaseStatus() {
         >
           {business.supportEmail}
         </a>{" "}
+        · <a href={business.phoneHref}>{business.phone}</a>{" "}
         · <Link to="/legal/refunds">Refund & cancellation policy</Link>
       </p>
     </div>

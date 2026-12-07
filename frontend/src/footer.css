@@ -342,7 +342,8 @@
 .checkout-seller a,
 .legal-page a:not(.text-btn),
 .help-policy-links a,
-.support-email {
+.support-email,
+.support-phone {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -428,7 +429,8 @@
 }
 .contact-card p,
 .contact-card address,
-.contact-card .support-email {
+.contact-card .support-email,
+.contact-card .support-phone {
   font-size: 15px;
   line-height: 1.8;
 }
@@ -439,6 +441,11 @@
 }
 .support-email {
   overflow-wrap: anywhere;
+}
+.contact-card .support-phone {
+  display: table;
+  min-height: 32px;
+  margin-top: 6px;
 }
 .help-policy-links {
   margin: 24px 0;

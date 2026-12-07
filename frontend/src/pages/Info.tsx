@@ -255,6 +255,9 @@ export function Help() {
           <a className="support-email" href={`mailto:${business.supportEmail}`}>
             {business.supportEmail}
           </a>
+          <a className="support-phone" href={business.phoneHref}>
+            {business.phone}
+          </a>
           <address>
             {business.address}, {business.country}
           </address>

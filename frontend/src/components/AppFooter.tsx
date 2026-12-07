@@ -80,6 +80,7 @@ export default function AppFooter() {
         <div>
           <span>Website operator</span>
           <strong>{business.company}</strong>
+          <a href={business.phoneHref}>{business.phone}</a>
           <a href={business.website}>{business.domain}</a>
         </div>
         <address>

@@ -36,6 +36,7 @@ export default function PolicyInformation({ type }: { type: PolicyType }) {
         </address>
         <a href={business.website}>{business.domain}</a>
         <a href={`mailto:${business.supportEmail}`}>{business.supportEmail}</a>
+        <a href={business.phoneHref}>{business.phone}</a>
       </div>
       <nav className="policy-contents" aria-label="On this page">
         {policy.sections.map(([title], index) => (
